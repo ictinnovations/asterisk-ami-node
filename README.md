@@ -1,5 +1,9 @@
 # asterisk-ami-node
 
+[![npm](https://img.shields.io/npm/v/asterisk-ami-node.svg)](https://www.npmjs.com/package/asterisk-ami-node)
+[![CI](https://github.com/ictinnovations/asterisk-ami-node/actions/workflows/ci.yml/badge.svg)](https://github.com/ictinnovations/asterisk-ami-node/actions)
+[![license](https://img.shields.io/npm/l/asterisk-ami-node.svg)](./LICENSE)
+
 A small, dependency-free [Asterisk Manager Interface](https://docs.asterisk.org/Configuration/Interfaces/Asterisk-Manager-Interface-AMI/) client for Node.js.
 
 AMI is a line protocol over TCP, so this package hand-rolls it against `node:net` and `node:tls`. Nothing else is pulled into your tree.
