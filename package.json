@@ -1,0 +1,64 @@
+{
+  "name": "asterisk-ami-node",
+  "version": "1.0.0",
+  "description": "Dependency-free Asterisk Manager Interface (AMI) client for Node.js. TypeScript types, event streaming, auto-reconnect, ESM and CommonJS.",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/fixup.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "test": "npm run build && node --test test/",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "asterisk",
+    "ami",
+    "asterisk-ami",
+    "manager-interface",
+    "asterisk-manager",
+    "voip",
+    "sip",
+    "pbx",
+    "telephony",
+    "cti",
+    "typescript",
+    "no-dependencies"
+  ],
+  "author": "Tahir Almas <tahir@ictinnovations.com> (https://ictinnovations.com)",
+  "license": "MIT",
+  "homepage": "https://github.com/ictinnovations/asterisk-ami-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ictinnovations/asterisk-ami-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ictinnovations/asterisk-ami-node/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
