@@ -259,6 +259,30 @@ test("parseMessage folds repeated keys and serializeAction round-trips", () => {
   assert.equal(wire, "Action: Ping\r\nActionID: 1\r\n\r\n");
 });
 
+test("serializeAction emits one header per array element (repeated keys)", () => {
+  const wire = serializeAction({
+    Action: "Originate",
+    Channel: "PJSIP/5551234567@ixica",
+    Variable: ["vFaxId=1", "vFaxOutgoingId=2"],
+    Async: "yes",
+  });
+  assert.equal(
+    wire,
+    "Action: Originate\r\nChannel: PJSIP/5551234567@ixica\r\n" +
+      "Variable: vFaxId=1\r\nVariable: vFaxOutgoingId=2\r\nAsync: yes\r\n\r\n",
+  );
+});
+
+test("serializeAction still refuses CR/LF, in scalars and array elements alike", () => {
+  assert.throws(() => serializeAction({ Variable: "a=b\r\nEvil: x" }), AmiError);
+  assert.throws(() => serializeAction({ Variable: ["a=b", "c=d\r\nEvil: x"] }), AmiError);
+});
+
+test("serializeAction skips undefined/null and accepts empty arrays", () => {
+  const wire = serializeAction({ Action: "Ping", Drop: undefined, Gone: null, Empty: [] });
+  assert.equal(wire, "Action: Ping\r\n\r\n");
+});
+
 test("connect() fails cleanly when nothing is listening", async () => {
   const server = await startMockAmi(() => {});
   const port = server.port;

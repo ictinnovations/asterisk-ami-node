@@ -8,7 +8,7 @@
 import net from "node:net";
 import tls from "node:tls";
 import { EventEmitter } from "node:events";
-import { AmiError, MSG_END, parseMessage, serializeAction, type AmiMessage } from "./parser.js";
+import { AmiError, MSG_END, parseMessage, serializeAction, type AmiAction, type AmiMessage } from "./parser.js";
 
 export interface AmiReconnectOptions {
   /** Give up after this many consecutive failures. Infinity keeps trying. */
@@ -131,7 +131,7 @@ export class AmiClient extends EventEmitter<AmiClientEvents> {
    * with a Response message, then one event per row, then a "...Complete" event.
    * Everything with a matching ActionID is returned, Complete event included.
    */
-  async action(fields: AmiMessage, timeoutMs?: number): Promise<AmiMessage[]> {
+  async action(fields: AmiAction, timeoutMs?: number): Promise<AmiMessage[]> {
     if (!this.socket || !this.connected) throw new AmiError("AMI not connected");
     return this.sendAction(fields, timeoutMs);
   }
@@ -154,7 +154,7 @@ export class AmiClient extends EventEmitter<AmiClientEvents> {
   }
 
   /** Send an action without waiting for the reply. */
-  send(fields: AmiMessage): void {
+  send(fields: AmiAction): void {
     if (!this.socket || !this.connected) throw new AmiError("AMI not connected");
     this.socket.write(serializeAction(fields));
   }
@@ -218,7 +218,7 @@ export class AmiClient extends EventEmitter<AmiClientEvents> {
     }
   }
 
-  private sendAction(fields: AmiMessage, timeoutMs?: number): Promise<AmiMessage[]> {
+  private sendAction(fields: AmiAction, timeoutMs?: number): Promise<AmiMessage[]> {
     const actionId = `ami-${++this.actionSeq}-${Date.now()}`;
     const timeout = timeoutMs ?? this.opts.timeoutMs;
     const collected: AmiMessage[] = [];
