@@ -1,6 +1,6 @@
 {
   "name": "asterisk-ami-node",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Dependency-free Asterisk Manager Interface (AMI) client for Node.js. TypeScript types, event streaming, auto-reconnect, ESM and CommonJS.",
   "type": "module",
   "main": "./dist/cjs/index.js",

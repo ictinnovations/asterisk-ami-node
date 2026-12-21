@@ -116,6 +116,21 @@ Reconnect is off unless you ask for it. The delay doubles each attempt up to `ma
 
 A dropped TCP connection can go unnoticed for a long time on an idle manager session, so `keepAliveMs` sends a `Ping` action on that interval and tears the socket down if it goes unanswered.
 
+## Repeated headers
+
+Some actions take the same header more than once, such as several `Variable` lines on one `Originate`. Pass an array and each element goes out as its own line:
+
+```js
+await ami.action({
+  Action: "Originate",
+  Channel: "PJSIP/1000",
+  Variable: ["FAX_ID=1001", "FAX_FILE=out.tiff"],
+  Async: "yes",
+});
+```
+
+Every element gets the same line-break check as a single value.
+
 ## Line breaks are rejected, not stripped
 
 AMI has no escaping. A value carrying CR or LF ends the current action early and the rest is read as a second action, so a channel name built from user input can turn a `Originate` into a `Command`.
